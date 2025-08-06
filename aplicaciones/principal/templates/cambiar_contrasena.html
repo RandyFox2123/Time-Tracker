@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/perfiles.css') }}">
+{% endblock %} 
+{% block title %}Cambio de contraseña{% endblock %}
+
+{% block body %}
+<main class="contenido_principal">
+
+    <h1 class="titulo_cambiar_contrasena">Cambio de contraseña: @{{ perfil.nombre_perfil }}</h1>
+
+    <form method="POST" class="form_contrasena">
+        <div>
+            <label for="contrasena">Nueva Contraseña:</label>
+            <input type="password" name="contrasena" id="contrasena" class="campo" required>
+        </div>
+
+        <button type="submit" class="boton_guardar">Actualizar Contraseña</button>
+    </form>
+
+    <a href="/perfiles/gestion_perfiles" class="boton_volver">Volver</a>
+</main>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+
+
+
+*{
+    box-sizing: border-box;
+    font-family:'Bahnschrift', 'Arial Narrow Bold', sans-serif;
+    color:rgb(137, 227, 255);
+}
+
+body{
+    background-image: url(../img/fondo_index.png);
+    background-color: aqua;
+    background-repeat: no-repeat ;
+    background-size: 100% 100%;
+    background-attachment: fixed;
+    background-color: lightskyblue;
+    margin: 0px;
+}
+
+/*Es la tarjeta central que contiene toda la informacion*/
+.caja_info{
+    background-color: rgba(4, 50, 56, 0.801);
+    border: 2px solid rgb(118, 192, 146);
+    border-radius: 10px;
+    text-align: center;
+    width: 60%;
+    height: auto;
+    padding: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-top: 50px;
+
+    font-size: 17px;
+}
+
+
+.logo_index{
+    width: 25%;
+    height: 25%;
+}
+
+.titulo{
+    font-size: 35px;
+    font-weight: bold;
+    margin: 3px;
+}
+
+
+.caja_botones{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+
+.boton_iniciar{
+    color: rgb(5, 26, 37);
+    background-color: rgb(69, 228, 64);
+    border: 2px solid green;
+    text-align: left;
+    padding: 5px;
+    width: 30%;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_iniciar:hover{
+    background-color: rgb(108, 248, 43);
+    transition-duration: 0.4s;
+    box-shadow: 0px 0px 10px 4px rgb(121, 255, 59);
+    border: 2px solid rgb(98, 211, 45);
+}
+.boton_registrarse{
+    color: rgb(5, 26, 37);
+    background-color: rgb(212, 228, 64);
+    border: 2px solid rgb(115, 128, 0);
+    text-align: left;
+    padding: 5px;
+    width: 30%;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_registrarse:hover{
+    background-color: rgb(255, 238, 87);
+    transition-duration: 0.4s;
+    box-shadow: 0px 0px 10px 4px rgb(255, 242, 59);
+    border: 2px solid rgb(209, 221, 36);
+}
+

@@ -1,0 +1,15 @@
+
+
+Para activar el entorno virtual del proyecto, nos situamos en su ubicacion raiz en el terminal, y colocamos el comando que activa el scritpt del entorno:
+./venv/Scripts/activate
+
+Si se pone en marcha, correctamente sin errores, lo que hacemos es correr el lanzador.py del proyecto con:
+python lanzador.py
+
+
+1-Si el entorno virtual falla, puede ser porque no se ajusta a la ruta de donde esta python en otra pc, asi que por ahora haremos lo siguiente, borramos la carpeta venv
+
+2-Crearemos desde 0 el entorno virtual, con el comando: py -m venv venv
+
+3-Luego de que se cree el entorno virtual, lo activamos, nuevamente y procedemos a instalar los paquetes del archivo de requerimiento con:
+pip install -r requirements.txt

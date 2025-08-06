@@ -1,0 +1,48 @@
+{% extends "base_perfiles.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loginRegistrarse.css') }}">
+{% endblock %}
+
+{% block title %}Registrarse{% endblock %}
+
+{% block body %}
+    <form action="{{ url_for('app_perfiles.registrarse') }}" method="POST" class="formulario">
+        <div class="caja_informaciones">
+            <img src="{{ url_for('static', filename='img/ico_registrar_usuario.png') }}" alt="Icono de registrar usuario" class="icono_formulario">
+
+            <h1 class="titulo">Registrarse</h1>
+            <p class="texto">Por favor completa los campos para registrarte en nuestro sistema.</p>
+
+            {% if mensaje_validacion %}
+                <p class="parrafo_mensaje">{{mensaje_validacion}}</p>
+            {% endif %}
+        </div>
+
+        <label for="nombre_perfil">Nombre de Usuario:</label>
+        <input type="text" id="nombre_perfil" name="nombre_perfil" class="campo" placeholder="Usuario..." required minlength="5" maxlength="10">
+
+        <label for="contraseña_perfil">Contraseña:</label>
+        <input type="password" id="contraseña_perfil" name="contraseña_perfil" class="campo" placeholder="Contraseña..." required minlength="5" maxlength="7">
+
+        <label for="confirmar_contraseña">Repite contraseña:</label>
+        <input type="password" id="confirmar_contraseña" name="contraseña_perfil2" class="campo" placeholder="Confirmar Contraseña..." required required minlength="5" maxlength="7">
+
+        <label for="tipo_usuario_id">Tipo de Usuario:</label>
+        <select id="tipo_usuario_id" name="tipo_usuario_id" class="campo" required>
+            {% for tipo in tipos %}
+                <option value="{{ tipo.id_tipo_perfil }}">{{ tipo.tipo_perfil }}</option>
+            {% endfor %}
+        </select>
+
+
+        <label for="estado_perfil">Estado:</label>
+        <select id="estado_perfil" name="estado_perfil" class="campo" title="Indica el estado de este perfil" required>
+                <option value="True" selected>Activo</option>
+                <option value="False">Inactivo</option>
+        </select>
+
+        <button type="submit" class="boton_formulario">Registrar</button>
+        <a href="/avanzados" class="boton_formulario2">Volver</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registros.css') }}">
+{% endblock %} 
+{% block title %}Panel Principal{% endblock %}
+
+{% block body %}
+<main class="contenido_principal">
+    <div class="caja_relog"> 
+        <div class="caparazon_relog">
+            <span id="reloj_digital" class="relog">00:00:00 AM</span>
+        </div>
+        <p class="texto_relog">HORA ACTUAL</p>
+        <p class="parrafo_info_llegada">
+            Coloca la cedula del empleado que acaba de llegar para registrarlo.
+        </p>
+
+        <form action="/nuevo_registro" method="POST" class="form_llegada">
+            <input type="number" placeholder="Cedula..." title="Registra la llegada de un empleado por su cedula." class="campo" name="cedula_empleado_llegada">
+            <button class="boton_formulario_llegada">Registrar Llegada</button>
+        </form>
+
+        {% if tipo_usuario == 1 %} 
+        <form method="get" action="{{ url_for('app_principal.exportar_excel') }}" class="form_generar_ecxel">
+            <!--
+                Su funcion es generar un ecxel dexactamente como el usuario
+                tenga los registros en el pael, con o sin filtros, etc.
+            -->
+            {% for key, value in filtros.items() %}
+                <input type="hidden" name="{{ key }}" value="{{ value }}">
+            {% endfor %}
+            <button type="submit" class="boton_excel">
+                <p class="texto_ecxel">Generar ecxel</p>
+                <img src="{{ url_for('static', filename='img/icono_ecxel.png') }}" alt="Icono" class="icono_ecxel">
+            </button>
+        </form>
+        {% endif %}
+
+    </div>
+
+    <div class="caja_tabla">
+        <!--Se usa para los filtros-->
+        <form action="{{ url_for('app_principal.panel_principal') }}" method="get" class="filtros">
+            <p class="parrafo_filtrar">Filtros: </p>
+            <input type="number" name="cedula" placeholder="Cedula.." title="Busca al empleado su cedula" class="campo_filtro" value="{{ filtros.cedula or '' }}">
+            <input type="text" name="nombres" placeholder="Nombres.." title="Busca al empleado por sus nombres" class="campo_filtro" value="{{ filtros.nombres or '' }}">
+            <input type="text" name="apellidos" placeholder="Apellidos.." title="Busca al empleado por sus apellidos" class="campo_filtro" value="{{ filtros.apellidos or '' }}">
+            <input type="date" name="fecha" class="campo_filtro" title="Busca por fecha" value="{{ filtros.fecha or '' }}">
+            <button class="boton_filtrar" type="submit">Buscar</button>
+        </form>
+
+        <!--Aqui esta la tabla-->
+        <table>
+            <thead class="cabecera_tabla">
+                <th>CEDULA</th>
+                <th>NOMBRES</th>
+                <th>APELLIDOS</th>
+                <th>HORA ENTRADA</th>
+                <th>HORA SALIDA</th>
+                <th>FECHA</th>
+                <th>ACCIONES</th>
+            </thead>
+
+            <tbody class="cuerpo_tabla">
+                <!-- Aquí deberías tener un loop para generar las filas con tus datos -->
+                {% for registro in registros %}
+                <tr>
+                    <td>{{ registro.cedula }}</td>
+                    <td>{{ registro.nombres }}</td>
+                    <td>{{ registro.apellidos }}</td>
+
+                    <!--
+                        Uso condiciones para transformar la hora a formato 12h
+                        mediante los metodos:strftime("%I:%M %p") y apra la fecha:strftime('%d/%m/%Y')
+                    -->
+                    <td>
+                        {% if registro.hora_entrada %}
+                            {{ registro.hora_entrada.strftime("%I:%M %p") }}
+                        {% else %}
+                            --
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if registro.hora_salida %}
+                            {{ registro.hora_salida.strftime("%I:%M %p") }}
+                        {% else %}
+                            --
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if registro.fecha_registro %}
+                            {{ registro.fecha_registro.strftime('%d/%m/%Y') }}
+                        {% else %}
+                            --
+                        {% endif %}
+                    </td>
+
+                    <td class="td2">
+                        <a href="{{ url_for('app_principal.ver_registro', id_registro=registro.id_registro) }}" class="boton_ver">ver</a>
+                        
+                        <a href="{{ url_for('app_principal.editar_registro', id_registro=registro.id_registro) }}" class="boton_editar">Editar</a>
+
+                        {% if tipo_usuario == 1 %} 
+                            <form action="{{ url_for('app_principal.borrar_registro', id_registro=registro.id_registro) }}" method="post" class="form_borrar" style="display:inline;">
+                                <button class="boton_borrar">Borrar</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+            <tfoot>
+                <!--
+                    Aqui en el pie de tabla, esta colocado todo lo relacionado
+                    con la apginacion, esta parte depende mucho del backend.
+                -->
+                <td colspan="7">
+                    {% if paginacion.has_prev %}
+                        <a href="{{ url_for('app_principal.panel_principal', pagina=paginacion.prev_num, **filtros) }}">Anterior</a>
+                    {% endif %}
+
+                    {% for page_num in paginacion.iter_pages() %}
+                        {% if page_num %}
+                            {% if page_num == paginacion.page %}
+                                <strong>{{ page_num }}</strong>
+                            {% else %}
+                                <a href="{{ url_for('app_principal.panel_principal', pagina=page_num, **filtros) }}">{{ page_num }}</a>
+                            {% endif %}
+                        {% else %}
+                            ...
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if paginacion.has_next %}
+                        <a href="{{ url_for('app_principal.panel_principal', pagina=paginacion.next_num, **filtros) }}">Siguiente</a>
+                    {% endif %}
+                </td>
+            </tfoot>
+        </table>
+    </div>
+
+
+</main>
+
+
+<!--Este script hac efuncionar el relog-->
+<script src="{{ url_for('static', filename='js/relog.js') }}"></script>
+{% endblock %}

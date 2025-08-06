@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="es-ve">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/gestion_empleados.css">
+    <title>Gestion Empleados</title>
+</head>
+
+<header class="cabecera_web"> 
+    <div class="caja_cabecera1">  
+        <img src="../img/time_tracker_icono.png" alt="Icono TimeTracker" class="icono_cabecera"> 
+        <h1 class="nombre_servicio">TimeTracker "UNETI"</h1>
+    </div>
+
+    <div class="caja_cabecera2">  
+        <a href="./avanzado.html">Avanzado</a>
+        <a href="./panel_principal.html">Principal</a>
+        <a href="./invitado.html">Invitado</a>
+        <a href="./info_proyecto.html">Informacion del proyecto</a>
+        <a href="./login.html">Salir</a>
+    </div>
+</header>
+
+<div class="caja_usuario">
+    <img src="../img/icono_usuario.png" alt="Icono usuario">
+    <p class="texto_usuario">Usuario en linea: @Usuario</p>
+</div>
+
+
+<body>
+    
+</body>
+<main class="contenido_principal">
+
+    <div class="caja_info1">
+        <img src="../img/ico_empleados.png" alt="Icono" class="icono_sesion">
+        <h1 class="titulo_sesion">Gestion de Empleados</h1>
+    </div>
+
+    <div class="caja_botones_links">
+        <a href="./crear_empleado.html" class="link_nuevo">Nuevo Empleado</a>
+        <a href="./empleados_desactivados.html" class="link_desactivados">Empleados Desactivados</a>
+    </div>
+
+    <div class="caja_tabla">
+        <!--Se usa para los filtros-->
+        <form action="/gestion_empleados" method="get" class="filtros">
+            <p class="parrafo_filtrar">Filtros: </p>
+            <input type="number" name="cedula_empleado" placeholder="Cedula.." title="Busca al empleado su cedula" class="campo_filtro" value="">
+            <input type="text" name="nombres_empleado" placeholder="Nombres.." title="Busca al empleado por sus nombres" class="campo_filtro" value="">
+            <input type="text" name="apellidos_empleado" placeholder="Apellidos.." title="Busca al empleado por sus apellidos" class="campo_filtro" value="">
+            <button class="boton_filtrar" type="submit">Buscar</button>
+        </form>
+
+        <!-- Aqui esta la tabla -->
+        <table>
+            <thead class="cabecera_tabla">
+                <th>CEDULA</th>
+                <th>NOMBRES</th>
+                <th>APELLIDOS</th>
+                <th>EMPRESA</th>
+                <th>ACCIONES</th>
+            </thead>
+
+            <tbody class="cuerpo_tabla">
+                <tr>
+                    <td>12345678</td>
+                    <td>Juan</td>
+                    <td>Perez</td>
+                    <td>UNETI</td>
+                    <td class="td_acciones">
+                        <form action="" method="post" class="form_envio_boton" style="display:inline;">
+                            <button type="submit" class="boton_desactivar">Desactivar</button>
+                        </form>
+                        <a href="./editar_empleado.html" class="boton_editar">Editar</a>
+                        
+                        <a href="" class="boton_borrar">Borrar</a>
+                        
+                    </td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <td colspan="7">
+                    <a href="/gestion_empleados?pagina=1">Anterior</a>
+                    <a href="/gestion_empleados?pagina=1">1</a>
+                    <a href="/gestion_empleados?pagina=2">2</a>
+                    <a href="/gestion_empleados?pagina=3">3</a>
+                    <a href="/gestion_empleados?pagina=4">4</a>
+                    <a href="/gestion_empleados?pagina=5">Siguiente</a>
+                </td>
+            </tfoot>
+        </table>
+    </div>
+
+    <a href="./avanzado.html" class="boton_volver">Volver</a>
+
+</main>
+</html>
+
+

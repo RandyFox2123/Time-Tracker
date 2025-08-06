@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="es-ve">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/loginRegistrarse.css">
+    <title>Iniciar Sesión</title>
+</head>
+
+<body>
+    <form action="" method="POST" class="formulario">
+        <div class="caja_informaciones">
+            <img src="../img/ico_login.png" alt="Icono de login" class="icono_formulario">
+
+            <h1 class="titulo">Iniciar Sesión</h1>
+            <p class="texto">Coloca tus credenciales para acceder al sistema.</p>
+
+        </div>
+
+        <label for="nombre_perfil">Nombre de Usuario:</label>
+        <input type="text" id="nombre_perfil" name="nombre_perfil" class="campo" placeholder="Usuario..." required minlength="5" maxlength="10">
+
+        <label for="contraseña_perfil">Contraseña:</label>
+        <input type="password" id="contraseña_perfil" name="contraseña_perfil" class="campo" placeholder="Contraseña..." required minlength="5" maxlength="7">
+
+        <a href="./panel_principal.html" class="boton_formulario">Acceder</a>
+        <a href="../index.html" class="boton_formulario2">Volver</a>
+    </form>
+    
+</body>
+</html>
+

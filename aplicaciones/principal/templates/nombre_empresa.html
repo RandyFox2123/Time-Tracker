@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/empresas.css') }}">
+{% endblock %} 
+{% block title %}Nombre Empresa{% endblock%}
+
+
+{% block body %}
+    <main>
+        <form action="/nombre_empresa" method="post" class="formulario">
+
+            <div class="caja_info1">
+                <img src="{{ url_for('static', filename='img/ico_empresa.png') }}" alt="Icono" class="icono_sesion">
+                <p>Nombre de tu empresa:</p>
+                <p>
+                    Este sera el nombre que utilizara el sistema para referirse a tu empresa.
+                </p>
+            </div>
+
+            <input type="text" name="nombre_empresa" value="{{empresa.desc_empresa}}" class="campo" placeholder="{{empresa.desc_empresa}}" minlength="3" maxlength="120">
+
+            <div class="caja_botones">
+                <button class="boton2">Cambiar</button>
+                <a href="/avanzados" class="boton1">Volver</a>
+            </div>
+            
+        </form>
+    </main>
+{% endblock %}

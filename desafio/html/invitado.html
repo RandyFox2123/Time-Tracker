@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es-ve">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/registros.css">
+    <title>Invitado</title>
+</head>
+
+<header class="cabecera_web"> 
+    <div class="caja_cabecera1">  
+        <img src="../img/time_tracker_icono.png" alt="Icono TimeTracker" class="icono_cabecera"> 
+        <h1 class="nombre_servicio">TimeTracker "UNETI"</h1>
+    </div>
+
+    <div class="caja_cabecera2">  
+        <a href="./avanzado.html">Avanzado</a>
+        <a href="./panel_principal.html">Principal</a>
+        <a href="./invitado.html">Invitado</a>
+        <a href="./info_proyecto.html">Informacion del proyecto</a>
+        <a href="./login.html">Salir</a>
+    </div>
+</header>
+
+<div class="caja_usuario">
+    <img src="../img/icono_usuario.png" alt="Icono usuario">
+    <p class="texto_usuario">Usuario en linea: @Usuario</p>
+</div>
+
+
+<body>
+<main>
+    <form action="/registrar_invitado" method="POST" class="formulario_registro">
+
+                <input type="hidden" value="True" name="invitado">
+
+                <div class="caja_info">
+                    <img src="../img/ico_invitados.png" alt="Icono de edicion" class="icono">
+                    <h1>Registrar Invitado</h1>
+                </div>
+
+                <div class="ordenador_campos">
+                    <div>
+                        <label for="campo_cedula">Cedula: </label>
+                        <input type="number" id="campo_cedula" class="campo" placeholder="Cedula..." name="cedula">
+                    </div>
+
+                    <div>
+                        <label for="campo_nombres">Nombres: </label>
+                        <input type="text" id="campo_nombres" class="campo" placeholder="Nombres..." name="nombres" minlength="3" maxlength="150">
+                    </div>
+
+                    <div>
+                        <label for="campo_apellidos">Apellidos: </label>
+                        <input type="text" id="campo_apellidos" class="campo" name="apellidos" minlength="3" maxlength="150" placeholder="Apellidos...">
+                    </div>
+
+                    <div>
+                        <label for="campo_hora_entrada">Hora de entrada: </label>                            
+                        <input type="time" id="campo_hora_entrada" name="hora_entrada" class="campo">
+                    </div>
+
+                    <div>
+                        <label for="campo_hora_salida">Hora de salida: </label>  
+                        <input type="time" id="campo_hora_salida" name="hora_salida" class="campo">
+                    </div>
+
+                    <div>
+                        <label for="campo_fecha">Fecha: </label>  
+                        <input type="date" id="campo_fecha" name="fecha" class="campo">
+                    </div>
+
+                </div>
+
+                <div>
+                    <button class="boton_guardar">Guardar</button>
+                    <a href="./panel_principal.html" class="boton_volver">Volver</a>
+                </div>
+                
+        </form>    
+    </main>    
+</body>
+</html>

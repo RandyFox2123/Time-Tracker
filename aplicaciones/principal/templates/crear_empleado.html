@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/gestion_empleados.css') }}">
+{% endblock %} 
+{% block title %}Crear Empleado{% endblock%}
+
+
+{% block body %}
+        <main>
+            <form action="/crear_empleado" method="POST" class="form_crear">
+                <div class="caja_info">
+                    <img src="{{ url_for('static', filename='img/ico_crear_empleado.png') }}" alt="Icono TimeTracker" class="icono">
+
+                    <h1>Crear Empleado</h1>
+
+                    {% if mensaje %}
+                        <p class="texto_mensaje">¡ {{mensaje}} !</p>
+                    {% endif %}
+                </div>
+            
+            
+            <fieldset>
+                <legend>Datos Personales</legend>    
+                    <input type="number" name="empleado_cedula" placeholder="Cedula..." class="campo_formulario" autofocus title="Introduce la cedula del empleado nuevo" required>
+
+                    <input type="text" name="empleado_nombres" placeholder="Nombres..." class="campo_formulario" title="Introduce los nombres del empleado nuevo." required minlength="3" maxlength="250">
+
+                    <input type="text" name="empleado_apellidos" placeholder="Apellidos..." class="campo_formulario" title="Introduce los apellidos del empleado nuevo" required minlength="3" maxlength="250">
+            </fieldset>
+
+            <fieldset>
+                <legend>Datos de Registro</legend>
+
+                <label for="tipo_usuario_id">Tipo de Usuario:</label>
+                <select id="tipo_usuario_id" name="empleado_empresa" class="campo_select" title="Indica la empresa a la que pertenecera este empleado" required>
+                    {% for empresa in empresas %}
+                        <option value="{{ empresa.id_empresa }}">{{ empresa.desc_empresa }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="estado_perfil">Estado:</label>
+                    <select id="estado_perfil" name="empleado_estado" class="campo_select" title="Indica el estado de este empleado" required>
+                        <option value="True" selected>Activo</option>
+                        <option value="False">Inactivo</option>
+                    </select>
+            </fieldset>
+
+            <div class="caja_botones_form">
+                <button class="boton_guardar">Guardar</button>
+                <a href="/gestion_empleados" class="boton_volver">Volver</a>
+            </div>
+
+        </form>    
+    </main>
+{% endblock %}

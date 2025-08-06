@@ -1,0 +1,56 @@
+
+
+.contenedor_principal{
+    background-color: rgba(241, 255, 255, 0.801);
+    border: 2px solid rgb(118, 192, 182);
+    border-radius: 10px;
+    height: auto;
+    width: 45%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.caja_info{
+    text-align: center;
+}
+.sesion_info{
+    background-color: aliceblue;
+    border: 3px solid gray;
+    border-radius: 1000px;
+    width: 200px;
+    height: 200px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.contenedor_sesiones{
+    width: 95%;
+    display: flex;
+    flex-direction: wrap;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap:20px 0px;
+    padding: 10px;
+}
+
+.icono_sesion{
+    width: 60%;
+    height: 60%;
+}
+
+.link_sesion{
+    text-decoration: none;
+    color: rgb(19, 179, 72);
+}
+.link_sesion:hover{
+    color: rgb(179, 19, 67);
+    transition-duration: 0.4s;
+}
+

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="es-ve">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/gestion_empleados.css">
+    <title>Crear Empleado</title>
+</head>
+
+<header class="cabecera_web"> 
+    <div class="caja_cabecera1">  
+        <img src="../img/time_tracker_icono.png" alt="Icono TimeTracker" class="icono_cabecera"> 
+        <h1 class="nombre_servicio">TimeTracker "UNETI"</h1>
+    </div>
+
+    <div class="caja_cabecera2">  
+        <a href="./avanzado.html">Avanzado</a>
+        <a href="./panel_principal.html">Principal</a>
+        <a href="./invitado.html">Invitado</a>
+        <a href="./info_proyecto.html">Informacion del proyecto</a>
+        <a href="./login.html">Salir</a>
+    </div>
+</header>
+
+<div class="caja_usuario">
+    <img src="../img/icono_usuario.png" alt="Icono usuario">
+    <p class="texto_usuario">Usuario en linea: @Usuario</p>
+</div>
+
+
+<body>
+    
+</body>
+
+        <main>
+            <form action="" method="POST" class="form_crear">
+                <div class="caja_info">
+                    <img src="../img/ico_crear_empleado.png" alt="Icono TimeTracker" class="icono">
+                    <h1>Crear Empleado</h1>
+                </div>
+            
+            
+            <fieldset>
+                <legend>Datos Personales</legend>    
+                    <input type="number" name="empleado_cedula" placeholder="Cedula..." class="campo_formulario" autofocus title="Introduce la cedula del empleado nuevo" required>
+
+                    <input type="text" name="empleado_nombres" placeholder="Nombres..." class="campo_formulario" title="Introduce los nombres del empleado nuevo." required minlength="3" maxlength="250">
+
+                    <input type="text" name="empleado_apellidos" placeholder="Apellidos..." class="campo_formulario" title="Introduce los apellidos del empleado nuevo" required minlength="3" maxlength="250">
+            </fieldset>
+
+            <fieldset>
+                <legend>Datos de Registro</legend>
+
+                <label for="tipo_usuario_id">Tipo de Usuario:</label>
+                <select id="tipo_usuario_id" name="empleado_empresa" class="campo_select" title="Indica la empresa a la que pertenecera este empleado" required>
+                        <option value="">UNETI</option>
+                </select>
+
+                <label for="estado_perfil">Estado:</label>
+                    <select id="estado_perfil" name="empleado_estado" class="campo_select" title="Indica el estado de este empleado" required>
+                        <option value="True" selected>Activo</option>
+                        <option value="False">Inactivo</option>
+                    </select>
+            </fieldset>
+
+            <div class="caja_botones_form">
+                <button class="boton_guardar">Guardar</button>
+                <a href="./gestion_empleados.html" class="boton_volver">Volver</a>
+            </div>
+
+        </form>    
+    </main>
+
+</html>
+

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/gestion_empleados.css') }}">
+{% endblock %} 
+{% block title %}Editar Empleado{% endblock%}
+
+
+{% block body %}
+        <main>
+            <form action="/editar_empleado/{{empleado.cedula}}" method="POST" class="form_crear">
+                <div class="caja_info">
+                    <img src="{{ url_for('static', filename='img/ico_edit_empleado.png') }}" alt="Icono TimeTracker" class="icono">
+
+                    <h1>Editar Empleado</h1>
+                </div>
+            
+            
+            <fieldset>
+                <legend>Datos Personales</legend>    
+                    <input type="number" name="empleado_cedula" placeholder="Cedula..." value="{{ empleado.cedula }}" class="campo_formulario" readonly>
+
+                    <input type="text" name="empleado_nombres" placeholder="Nombres..." value="{{ empleado.nombres }}" class="campo_formulario" minlength="3" maxlength="250" required>
+
+                    <input type="text" name="empleado_apellidos" placeholder="Apellidos..." value="{{ empleado.apellidos }}" class="campo_formulario" minlength="3" maxlength="250" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Datos de Registro</legend>
+
+                <label for="tipo_usuario_id">Tipo de Usuario:</label>
+                <select id="tipo_usuario_id" name="empleado_empresa" class="campo_select" title="Indica la empresa a la que pertenecera este empleado" required>
+                    {% for empresa in empresas %}
+                        <option value="{{ empresa.id_empresa }}">{{ empresa.desc_empresa }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="estado_perfil">Estado:</label>
+                    <select id="estado_perfil" name="empleado_estado" class="campo_select" title="Indica el estado de este empleado" required>
+                        <!--
+                            Lo condiciono por dentro para que se marcara el que 
+                            coincida con el empleado
+                        -->
+                        <option value="True" {% if empleado.empleado_activo %}selected{% endif %}>
+                            Activo
+                        </option>
+
+                        <option value="False" {% if not empleado.empleado_activo %}selected{% endif %}>
+                            Inactivo
+                        </option>    
+                    </select>
+            </fieldset>
+
+            <div class="caja_botones_form">
+                <button class="boton_guardar">Guardar</button>
+                <a href="/gestion_empleados" class="boton_volver">Volver</a>
+            </div>
+
+        </form>    
+    </main>
+{% endblock %}

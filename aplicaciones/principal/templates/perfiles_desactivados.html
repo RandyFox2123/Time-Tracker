@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/perfiles.css') }}">
+{% endblock %} 
+{% block title %}Perfiles Desactivados{% endblock %}
+
+{% block body %}
+<main class="contenido_principal">
+
+    <div class="caja_info1">
+         <img src="{{ url_for('static', filename='img/ico_perfil_desactivado.png') }}" alt="Icono" class="icono_sesion">
+
+        <h1 class="titulo_sesion">Perifles Desactivados</h1>
+    </div>
+
+
+    <div class="caja_tabla">
+        <!--Se usa para los filtros-->
+        <form action="{{ url_for('app_perfiles.perfiles_desactivados') }}" method="get" class="filtros">
+            <p class="parrafo_filtrar">Filtros: </p>
+
+            <input type="text" name="perfil_buscado" placeholder="Perfil.." title="Busca al perfil por sus nombre" class="campo_filtro" value="{{ filtros.perfil_buscado or '' }}">
+
+            <button class="boton_filtrar" type="submit">Buscar</button>
+        </form>
+
+        <!--Aqui esta la tabla-->
+        <table>
+            <thead class="cabecera_tabla">
+                <th>PERFIL</th>
+                <th>ACCIONES</th>
+            </thead>
+
+            <tbody class="cuerpo_tabla">
+                <!--
+                    Con este bucle rellenare toda la tabla
+                    con los datos recibidos del backend
+                -->
+                {% for perfil in perfiles %}
+                <tr>
+                    <td>{{ perfil.nombre_perfil }}</td>
+                    <td class="td_acciones">
+                        <!--<a href="" class="boton_desactivar">Desactivar</a>-->
+                        <form action="{{ url_for('app_perfiles.activar_perfil', id_perfil=perfil.id_perfil) }}" method="post" class="form_envio_boton">
+                            <button type="submit" class="boton_activar">Activar</button>
+                        </form>
+
+                        <form action="{{ url_for('app_perfiles.borrar_perfil', id_perfil=perfil.id_perfil) }}" method="post" class="form_envio_boton">
+                            <button type="submit" class="boton_borrar">Borrar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+            <tfoot>
+                <!--
+                    Aqui en el pie de tabla, esta colocado todo lo relacionado
+                    con la apginacion, esta parte depende mucho del backend.
+                -->
+                <td colspan="7">
+                    {% if paginacion.has_prev %}
+                        <a href="{{ url_for('app_perfiles.gestion_perfiles', pagina=paginacion.prev_num, **filtros) }}">Anterior</a>
+                    {% endif %}
+
+                    {% for page_num in paginacion.iter_pages() %}
+                        {% if page_num %}
+                            {% if page_num == paginacion.page %}
+                                <strong>{{ page_num }}</strong>
+                            {% else %}
+                                <a href="{{ url_for('app_perfiles.gestion_perfiles', pagina=page_num, **filtros) }}">{{ page_num }}</a>
+                            {% endif %}
+                        {% else %}
+                            ...
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if paginacion.has_next %}
+                        <a href="{{ url_for('app_perfiles.gestion_perfiles', pagina=paginacion.next_num, **filtros) }}">Siguiente</a>
+                    {% endif %}
+                </td>
+            </tfoot>
+        </table>
+    </div>
+
+    <a href="/perfiles/gestion_perfiles" class="boton_volver">Volver</a>
+
+
+</main>
+
+
+{% endblock %}

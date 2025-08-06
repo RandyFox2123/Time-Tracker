@@ -1,0 +1,80 @@
+
+
+.caja_info{
+    text-align: center;
+}
+
+.form_crear_invitado{
+    background-color: rgba(241, 243, 255, 0.87);
+    border: 2px solid rgb(192, 175, 118);
+    border-radius: 10px;
+    width: 80%;
+    height: auto;
+    padding: 20px;
+
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: auto;
+    margin-bottom: 20px;
+    margin-top: 50px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.icono_invitado{
+    width: 15%;
+    height: 20%;
+}
+
+fieldset{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.campo_formulario{
+    padding: 4px;
+    background-color: rgb(241, 243, 255);
+    border: 2px solid rgb(192, 175, 118);
+    border-radius: 8px;
+}
+.campo_formulario:focus{
+    border: 2px solid rgb(240, 218, 148);
+    background-color: rgb(255, 250, 231);
+    outline: none;
+    box-shadow: 0px 0px 15px rgb(255, 237, 176);
+}
+
+.campo_formulario::selection{
+    background-color: rgba(250, 255, 182, 0.87); 
+    color: inherit; 
+}
+
+
+.boton_guardar{
+    color: rgb(5, 26, 37);
+    background-color: rgb(69, 228, 64);
+    border: 2px solid green;
+    text-align: left;
+    padding: 5px;
+    width: 30%;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+.boton_guardar:hover{
+    background-color: rgb(108, 248, 43);
+    transition-duration: 0.4s;
+    box-shadow: 0px 0px 10px 4px rgb(121, 255, 59);
+    border: 2px solid rgb(98, 211, 45);
+}

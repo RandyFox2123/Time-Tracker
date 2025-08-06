@@ -1,0 +1,128 @@
+
+/*Estos son estilos en general*/
+*{
+    box-sizing: border-box;
+    font-family:'Bahnschrift', 'Arial Narrow Bold', sans-serif;
+    color:rgb(6, 54, 63);
+}
+
+body{
+    background-image: url(../img/fondo_index.png);
+    background-color: rgb(4, 99, 59);
+    background-repeat: no-repeat ;
+    background-size: 100% 100%;
+    background-attachment: fixed;
+    background-color: lightskyblue;
+    margin: 0px;
+}
+
+
+
+/* Cabecera */
+.cabecera_web{
+    background-color: rgba(4, 50, 56, 0.801);
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 80px;
+    box-shadow: inset 10px 15px 90px  rgba(8, 59, 48, 0.801);
+    /*V1=eje secundario y V2=eje_principal*/
+
+
+}
+
+.caja_cabecera1{
+    background-color: rgba(10, 136, 125, 0.781);
+    border-radius: 40px;
+    font-weight: bold;
+    width: auto;
+    height: 100%;
+    padding: 5px 16px;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 10px;
+}
+
+
+.nombre_servicio{
+    font-size: 25px;
+    margin: 0px;
+    color: white;
+    display: inline-block;
+}
+
+
+.caja_cabecera2{
+    width: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 4px 12px;
+    margin-bottom: 3px;
+}
+.caja_cabecera2 *{
+    /*Con esto estoy aplicando los estilos a todos los hijos*/
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    padding: 3px;
+}
+.caja_cabecera2 *:hover{
+    /*Cuando el raton pase por encima de los elementos, se activare este estilo*/
+    background-color: rgba(187, 252, 230, 0.822);
+    border-radius: 20px;
+    transition-duration: 0.5s;
+    box-shadow: 2px 4px 35px rgba(167, 248, 217, 0.753);
+    color: rgba(253, 67, 77, 0.863);
+}
+
+/*Infomacion del usuario*/
+.caja_usuario{
+    border-radius: 50px;
+    background-color: rgba(241, 255, 255, 0.801);
+    width: 20%;
+    min-width: 300px;
+    max-width: 20%;
+    padding: 2px 8px;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 10px;
+
+    margin-bottom: 10px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.texto_usuario{
+    color: rgb(6, 75, 52);
+    max-width: 80%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.parrafo_mensaje{
+    color: rgb(3, 159, 170);
+    margin: 5px 5px 10px 5px;
+    font-style: italic;
+
+    background-color: rgb(199, 255, 227);
+    border-radius: 10px;
+    border: 1px solid rgb(83, 255, 183);
+    padding: 5px;
+    box-shadow: 0px 0px 15px 5px rgb(100, 255, 170);
+}

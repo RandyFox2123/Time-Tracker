@@ -1,0 +1,29 @@
+
+{% extends "base_perfiles.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normalize.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %} 
+{% block title %}TimeTracker{% endblock %}
+
+
+{% block body %}
+    <div class="caja_info"> 
+        <img src="{{ url_for('static', filename='img/time_icono.png') }}" alt="Icono TimeTracker" class="logo_index">
+
+        <h1 class="titulo">TimeTracker</h1>
+        <p>
+            Bienvenidos al sistema TimeTracker, esta herramienta te sera util para llevar un control sobre la hora de entrada y salida de tus empleados.
+        </p>
+
+        <div class="caja_botones">
+            <a href="/perfiles/login" class="boton_iniciar">Iniciar session</a>
+            <!--<a href="/perfiles/registrarse" class="boton_registrarse">Registrarse</a>-->
+        </div>
+
+        <p> 
+            Si ya estas registrado con tu usuario, presiona el boton de inciciar session, de lo contrario puedes registrarte presionando el boton de registrarse.
+        </p>
+    </div>
+{% endblock %}

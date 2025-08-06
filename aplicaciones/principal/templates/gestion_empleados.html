@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/gestion_empleados.css') }}">
+{% endblock %} 
+{% block title %}Gestion Empleados{% endblock %}
+
+{% block body %}
+<main class="contenido_principal">
+
+    <div class="caja_info1">
+        <img src="{{ url_for('static', filename='img/ico_empleados.png') }}" alt="Icono" class="icono_sesion">
+
+        <h1 class="titulo_sesion">Gestion de Empleados</h1>
+    </div>
+
+    <div class="caja_botones_links">
+        <a href="/crear_empleado" class="link_nuevo">Nuevo Empleado</a>
+        <a href="/empleados_desactivados" class="link_desactivados">Empleados Desactivados</a>
+    </div>
+
+    <div class="caja_tabla">
+        <!--Se usa para los filtros-->
+        <form action="{{ url_for('app_principal.gestion_empleados') }}" method="get" class="filtros">
+            <p class="parrafo_filtrar">Filtros: </p>
+            <input type="number" name="cedula_empleado" placeholder="Cedula.." title="Busca al empleado su cedula" class="campo_filtro" value="{{ filtros.cedula_empleado or '' }}">
+
+            <input type="text" name="nombres_empleado" placeholder="Nombres.." title="Busca al empleado por sus nombres" class="campo_filtro" value="{{ filtros.nombres_empleado or '' }}">
+
+            <input type="text" name="apellidos_empleado" placeholder="Apellidos.." title="Busca al empleado por sus apellidos" class="campo_filtro" value="{{ filtros.apellidos_empleado or '' }}">
+            <button class="boton_filtrar" type="submit">Buscar</button>
+        </form>
+
+        <!--Aqui esta la tabla-->
+        <table>
+            <thead class="cabecera_tabla">
+                <th>CEDULA</th>
+                <th>NOMBRES</th>
+                <th>APELLIDOS</th>
+                <th>EMPRESA</th>
+                <th>ACCIONES</th>
+            </thead>
+
+            <tbody class="cuerpo_tabla">
+                <!--
+                    Con este bucle rellenare toda la tabla
+                    con los datos recibidos del backend
+                -->
+                {% for empleado in empleados %}
+                <tr>
+                    <td>{{ empleado.cedula }}</td>
+                    <td>{{ empleado.nombres }}</td>
+                    <td>{{ empleado.apellidos }}</td>
+                    <td>{{ empleado.empresa_relacion.desc_empresa }}</td>
+                    <td class="td_acciones">
+                        <!--<a href="" class="boton_desactivar">Desactivar</a>-->
+                        <form action="{{ url_for('app_principal.desactivar_empleado', cedula=empleado.cedula) }}" method="post" class="form_envio_boton">
+                            <button type="submit" class="boton_desactivar">Desactivar</button>
+                        </form>
+
+                        <a href="{{ url_for('app_principal.editar_empleado', cedula=empleado.cedula) }}" class="boton_editar">Editar</a>
+                        
+                        <form action="{{ url_for('app_principal.borrar_empleado', cedula=empleado.cedula) }}" method="post" class="form_envio_boton">
+                            <button class="boton_borrar">Borrar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+            <tfoot>
+                <!--
+                    Aqui en el pie de tabla, esta colocado todo lo relacionado
+                    con la apginacion, esta parte depende mucho del backend.
+                -->
+                <td colspan="7">
+                    {% if paginacion.has_prev %}
+                        <a href="{{ url_for('app_principal.gestion_empleados', pagina=paginacion.prev_num, **filtros) }}">Anterior</a>
+                    {% endif %}
+
+                    {% for page_num in paginacion.iter_pages() %}
+                        {% if page_num %}
+                            {% if page_num == paginacion.page %}
+                                <strong>{{ page_num }}</strong>
+                            {% else %}
+                                <a href="{{ url_for('app_principal.gestion_empleados', pagina=page_num, **filtros) }}">{{ page_num }}</a>
+                            {% endif %}
+                        {% else %}
+                            ...
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if paginacion.has_next %}
+                        <a href="{{ url_for('app_principal.gestion_empleados', pagina=paginacion.next_num, **filtros) }}">Siguiente</a>
+                    {% endif %}
+                </td>
+            </tfoot>
+        </table>
+    </div>
+
+    <a href="/avanzados" class="boton_volver">Volver</a>
+
+
+</main>
+
+
+{% endblock %}

@@ -1,0 +1,86 @@
+
+
+.formulario{
+    width: 400px;
+    background-color: rgba(191, 248, 255, 0.87);
+    border-radius: 30px;
+    border: 2px solid rgb(148, 196, 241);
+    margin-left:auto;
+    margin-right: auto; 
+    padding: 10px 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.icono_sesion{
+    width: 30%;
+    height: 30%;
+}
+
+.caja_botones{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.caja_info1{
+    text-align: center;
+}
+
+.boton1{
+    color: white;
+    background-color: rgb(233, 32, 76);
+    border: 2px solid rgb(197, 17, 86);
+    padding: 2px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton1:hover{
+    background-color: rgb(255, 59, 102);
+    border: 2px solid rgb(228, 20, 100);
+    box-shadow: 0px 0px 10px 4px rgb(255, 88, 110);
+    transition-duration: 0.4s;
+}
+
+.boton2{
+    color: white;
+    background-color: rgb(19, 250, 123);
+    border: 2px solid rgb(17, 197, 137);
+    padding: 4px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton2:hover{
+    background-color: rgb(59, 255, 147);
+    border: 2px solid rgb(28, 180, 109);
+    box-shadow: 0px 0px 10px 4px rgb(88, 255, 152);
+    transition-duration: 0.4s;
+}
+
+
+.campo{
+    padding: 8px;
+    background-color: rgba(15, 116, 129, 0.801);
+    border: 2px solid rgb(118, 192, 146);
+    border-radius: 8px;
+    color:rgb(137, 255, 206);
+    font-size: 18px;
+}
+.campo:focus{
+    background-color: rgba(46, 150, 163, 0.801);
+    border: 2px solid rgb(118, 192, 146);
+    outline: none;
+    box-shadow: 0px 0px 15px rgb(125, 221, 205);
+}
+
+.campo::selection{
+    background-color: rgba(6, 59, 48, 0.87); 
+    color: inherit; 
+}

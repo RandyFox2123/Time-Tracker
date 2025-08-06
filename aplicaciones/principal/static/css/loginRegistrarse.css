@@ -1,0 +1,105 @@
+
+*{
+    color:rgb(137, 227, 255);
+}
+
+/*Es la tarjeta central que contiene toda la informacion*/
+.formulario{
+    background-color: rgba(4, 50, 56, 0.801);
+    border: 2px solid rgb(118, 192, 146);
+    border-radius: 10px;
+    width: 25%;
+    height: auto;
+    padding: 20px;
+
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-top: 50px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+
+/*Estilos del formulario*/
+.caja_informaciones{
+    text-align: center;
+    margin-bottom: 3px;
+}
+.titulo{
+    font-size: 22px;
+    margin: 3px auto 8px auto;
+}
+.texto{
+    /*font-style: italic; no me convence, evaluar despues*/
+    margin: 0px auto 12px auto;
+}
+.icono_formulario{
+    width: 50%;
+    height: 60%;
+}
+
+.campo{
+    padding: 8px;
+    background-color: rgba(15, 116, 129, 0.801);
+    border: 2px solid rgb(118, 192, 146);
+    border-radius: 8px;
+    color:rgb(137, 255, 206);
+    font-size: 18px;
+}
+.campo:focus{
+    background-color: rgba(46, 150, 163, 0.801);
+    border: 2px solid rgb(118, 192, 146);
+    outline: none;
+    box-shadow: 0px 0px 15px rgb(125, 221, 205);
+}
+
+.campo::selection{
+    background-color: rgba(6, 59, 48, 0.87); 
+    color: inherit; 
+}
+
+
+
+
+/*Aqui los botones*/
+.boton_formulario{
+    color: rgb(5, 26, 37);
+    background-color: rgb(69, 228, 64);
+    border: 2px solid green;
+    padding: 8px;
+    width: 100%;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_formulario:hover{
+    background-color: rgb(108, 248, 43);
+    transition-duration: 0.4s;
+    box-shadow: 0px 0px 10px 4px rgb(121, 255, 59);
+    border: 2px solid rgb(98, 211, 45);
+}
+
+.boton_formulario2{
+    color: rgb(5, 26, 37);
+    background-color: rgb(228, 47, 101);
+    border: 2px solid rgb(190, 21, 100);
+    padding: 8px;
+    width: 100%;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_formulario2:hover{
+    background-color: rgb(255, 43, 96);
+    transition-duration: 0.4s;
+    box-shadow: 0px 0px 10px 4px rgb(255, 77, 130);
+    border: 2px solid rgb(255, 81, 133);
+}

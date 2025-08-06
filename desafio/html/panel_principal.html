@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es-ve">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/registros.css">
+    <title>Panel principal</title>
+</head>
+
+<header class="cabecera_web"> 
+        <div class="caja_cabecera1">  
+            <img src="../img/time_tracker_icono.png" alt="Icono TimeTracker" class="icono_cabecera"> 
+            <h1 class="nombre_servicio">TimeTracker "UNETI"</h1>
+        </div>
+
+        <div class="caja_cabecera2">  
+            <a href="./avanzado.html">Avanzado</a>
+            <a href="./panel_principal.html">Principal</a>
+            <a href="./invitado.html">Invitado</a>
+            <a href="./info_proyecto.html">Informacion del proyecto</a>
+            <a href="./login.html">Salir</a>
+        </div>
+    </header>
+
+    <div class="caja_usuario">
+        <img src="../img/icono_usuario.png" alt="Icono usuario">
+        <p class="texto_usuario">Usuario en linea: @Usuario</p>
+    </div>
+
+<body>
+    <main class="contenido_principal">
+
+    <div class="caja_relog"> 
+        <div class="caparazon_relog">
+            <span id="reloj_digital" class="relog">00:00:00 AM</span>
+        </div>
+        <p class="texto_relog">HORA ACTUAL</p>
+        <p class="parrafo_info_llegada">
+            Coloca la cedula del empleado que acaba de llegar para registrarlo.
+        </p>
+
+        <form action="" method="POST" class="form_llegada">
+            <input type="number" placeholder="Cedula..." title="Registra la llegada de un empleado por su cedula." class="campo" name="cedula_empleado_llegada">
+            <button class="boton_formulario_llegada">Registrar Llegada</button>
+        </form>
+
+        <form method="get" action="" class="form_generar_ecxel">
+            <button type="submit" class="boton_excel">
+                <p class="texto_ecxel">Generar ecxel</p>
+                <img src="../img/icono_ecxel.png" alt="Icono" class="icono_ecxel">
+            </button>
+        </form>
+    </div>
+
+    <div class="caja_tabla">
+        <form action="" method="get" class="filtros">
+            <p class="parrafo_filtrar">Filtros: </p>
+            <input type="number" name="cedula" placeholder="Cedula.." title="Busca al empleado su cedula" class="campo_filtro" value="">
+
+            <input type="text" name="nombres" placeholder="Nombres.." title="Busca al empleado por sus nombres" class="campo_filtro" value="">
+
+            <input type="text" name="apellidos" placeholder="Apellidos.." title="Busca al empleado por sus apellidos" class="campo_filtro" value="">
+
+            <input type="date" name="fecha" class="campo_filtro" title="Busca por fecha" value="">
+
+            <button class="boton_filtrar" type="submit">Buscar</button>
+        </form>
+
+        <table>
+            <thead class="cabecera_tabla">
+                <th>CEDULA</th>
+                <th>NOMBRES</th>
+                <th>APELLIDOS</th>
+                <th>HORA ENTRADA</th>
+                <th>HORA SALIDA</th>
+                <th>FECHA</th>
+                <th>ACCIONES</th>
+            </thead>
+
+            <tbody class="cuerpo_tabla">
+                <tr>
+                    <td>12345678</td>
+                    <td>Juan</td>
+                    <td>Pérez</td>
+                    <td>08:30 AM</td>
+                    <td>05:00 PM</td>
+                    <td>15/10/2023</td>
+
+                    <td class="td2">
+                        <a href="./ver_registro.html" class="boton_ver">ver</a>
+
+                        <a href="./editar_registro.html" class="boton_editar">Editar</a>
+
+                        <form action="" method="post" class="form_borrar" style="display:inline;">
+                            <button class="boton_borrar">Borrar</button>
+                        </form>
+                    </td>
+
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <td colspan="7">
+                    <a href="">Anterior</a>
+                    <a href="">1</a>
+                    <a href="">2</a>
+                    <a href="">3</a>
+                    <a href="/">4</a>
+                    <a href="">Siguiente</a>
+                </td>
+
+            </tfoot>
+
+
+        </table>
+    </div>
+</main>
+
+
+<!--Este script hac efuncionar el relog-->
+<script src="../js/relog.js"></script>
+
+
+</body>
+</html>
+

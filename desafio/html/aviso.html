@@ -1,0 +1,20 @@
+
+{% extends "base_perfiles.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aviso.css') }}">
+{% endblock %} 
+{% block title %}¡ AVISO !{% endblock %}
+
+{% block body %}
+    <div class="carta_error">
+        <img src="{{ url_for('static', filename='img/error.png') }}" alt="Imagen de error" class="imagen_error">
+
+        <h1 class="titulo_error">¡ ATENCION !</h1>
+        <p class="texto_informativo">{{error_obtenido}}</p>
+
+        <p class="texto_informativo">
+            Intenta regresar a la pagina anterior o verifica que no estes haciendo algo mal.
+        </p>
+    </div>
+{% endblock %}

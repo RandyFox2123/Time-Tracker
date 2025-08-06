@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/avanzado.css') }}">
+{% endblock %} 
+{% block title %}Session Avanzada{% endblock%}
+
+
+{% block body %}
+    <main class="contenedor_principal">
+        <div class="caja_info">
+            <h1>Session avanzada</h1>
+
+            <p>Esta es la sesion avanzada del proyecto, podras realizar configuraciones, gestionar empleados existentes, gestionar registros, realizar reportes, etc.</p>
+        </div>
+
+
+
+        <div class="contenedor_sesiones">
+            <section class="sesion_info">
+                <img src="{{ url_for('static', filename='img/ico_perfiles.png') }}" alt="Icono" class="icono_sesion">
+                <a href="/perfiles/gestion_perfiles" class="link_sesion">Gestion Perfiles</a>
+            </section>
+
+            <section class="sesion_info">
+                <img src="{{ url_for('static', filename='img/ico_registrar_usuario.png') }}" alt="Icono" class="icono_sesion">
+                <a href="/perfiles/registrarse" class="link_sesion">Crear Perfil</a>
+            </section>
+
+            <section class="sesion_info">
+                <img src="{{ url_for('static', filename='img/ico_empleados.png') }}" alt="Icono" class="icono_sesion">
+                <a href="/gestion_empleados" class="link_sesion">Empleados</a>
+            </section>
+
+            <section class="sesion_info">
+                <img src="{{ url_for('static', filename='img/ico_empresa.png') }}" alt="Icono" class="icono_sesion">
+                <a href="/nombre_empresa" class="link_sesion">Nombre Empresa</a>
+            </section>
+        </div>
+    </main>
+{% endblock %}

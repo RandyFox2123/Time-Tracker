@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es-ve">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/loginRegistrarse.css">
+    <title>Index</title>
+</head>
+
+<body>
+    
+</body>
+    <form action="" method="POST" class="formulario">
+        <div class="caja_informaciones">
+            <img src="../img/ico_registrar_usuario.png" alt="Icono de registrar usuario" class="icono_formulario">
+
+            <h1 class="titulo">Registrarse</h1>
+            <p class="texto">Por favor completa los campos para registrarte en nuestro sistema.</p>
+        </div>
+
+        <label for="nombre_perfil">Nombre de Usuario:</label>
+        <input type="text" id="nombre_perfil" name="nombre_perfil" class="campo" placeholder="Usuario..." required minlength="5" maxlength="10">
+
+        <label for="contraseña_perfil">Contraseña:</label>
+        <input type="password" id="contraseña_perfil" name="contraseña_perfil" class="campo" placeholder="Contraseña..." required minlength="5" maxlength="7">
+
+        <label for="confirmar_contraseña">Repite contraseña:</label>
+        <input type="password" id="confirmar_contraseña" name="contraseña_perfil2" class="campo" placeholder="Confirmar Contraseña..." required required minlength="5" maxlength="7">
+
+        <label for="tipo_usuario_id">Tipo de Usuario:</label>
+        <select id="tipo_usuario_id" name="tipo_usuario_id" class="campo" required>
+            <option value="">Comun</option>
+            <option value="">Superior</option>
+        </select>
+
+
+        <label for="estado_perfil">Estado:</label>
+        <select id="estado_perfil" name="estado_perfil" class="campo" title="Indica el estado de este perfil" required>
+            <option value="True" selected>Activo</option>
+            <option value="False">Inactivo</option>
+        </select>
+
+        <button type="submit" class="boton_formulario">Registrar</button>
+        <a href="./avanzado.html" class="boton_formulario2">Volver</a>
+    </form>
+
+</html>
+

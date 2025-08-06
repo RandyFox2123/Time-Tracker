@@ -1,0 +1,31 @@
+
+
+.tarjeta_informativa{
+    background-color: rgba(241, 243, 255, 0.87);
+    border: 2px solid rgb(192, 175, 118);
+    border-radius: 10px;
+    background-color: aliceblue;
+
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+p, h1{
+    text-align: center;
+}
+
+.parrafo_datos_estudiantes{
+    text-align: left;
+    color: rgb(209, 33, 71);
+    margin-left: 20px;
+}
+
+.icono_informacion{
+    display: block;
+    width: 10%;
+    height: 10%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10px;
+}

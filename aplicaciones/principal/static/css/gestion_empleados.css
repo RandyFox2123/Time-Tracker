@@ -1,0 +1,408 @@
+
+
+.titulo_vista{
+    font-weight: bold;
+    background-color: red;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    width: 220px;
+    color: white;
+    font-style: italic;
+}
+
+.caja_botones_links{
+    width: 100%;
+    text-align: center;
+}
+
+.link_nuevo{
+    background-color: rgb(31, 207, 111);
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 5px;
+    border: 2px solid rgb(116, 248, 160);
+    color: rgb(5, 40, 49);
+    cursor: pointer;
+    margin-right: 10px;
+}
+.link_nuevo:hover{
+    background-color: rgb(57, 241, 140);
+    border: 2px solid rgb(116, 255, 163);
+    box-shadow: 0px 0px 8px 2px rgb(88, 255, 163);
+    transition-duration: 0.4s;
+
+}
+.link_desactivados{
+    background-color: rgb(165, 204, 255);
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 5px;
+    border: 2px solid rgb(122, 208, 214);
+    color: rgb(5, 40, 49);
+    cursor: pointer;
+}
+.link_desactivados:hover{
+    background-color: rgb(122, 164, 219);
+    border: 2px solid rgb(114, 151, 199);
+    box-shadow: 0px 0px 8px 2px rgb(146, 202, 255);
+    transition-duration: 0.4s;
+
+}
+
+.contenido_principal{
+    background-color: rgb(103, 219, 255);
+    max-width: 810px;
+    min-width: 810px;
+    width: 810px;
+
+    height: auto;
+    background-color: rgb(244, 246, 255);
+    border: 2px solid rgb(118, 192, 180);
+    box-shadow: 0px 0px 90px 7px rgb(136, 252, 227);
+    border-radius: 10px;
+    padding: 20px;
+
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    overflow: auto;
+}
+
+.caja_info1{
+    border:3px solid rgba(4, 180, 151, 0.322);
+    border-radius: 70px;
+    padding: 20px 40px;
+    display: flex;
+    height: 200px;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.icono_sesion{
+    width: 60%;
+    height: 60%;
+}
+
+.titulo_sesion{
+    margin: 0px;
+    font-size: 20px;
+}
+
+/*ESTILOS DE TABLA*/
+.caja_tabla{
+    border: 2px solid rgb(118, 187, 192);
+    background-color: aliceblue;
+    border-radius: 3px;
+    width: 100%;
+    height: 500px;
+    padding: 3px;
+}
+
+table{
+    text-align: center;
+    width: 100%;
+    height: auto;
+    max-height:500px;
+}
+
+.caption_tabla{
+    font-size: 20px;
+}
+
+th{
+    border: 2px solid rgb(118, 187, 192);
+    background-color: rgb(183, 231, 235);
+    border-radius: 2px;
+    padding: 4px 10px;
+}
+
+td{
+    border: 2px solid rgb(118, 187, 192);
+    border-radius: 2px;
+    padding: 4px 10px;
+
+    max-width: 120px;
+    width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.td_acciones{
+    border: 2px solid rgb(118, 187, 192);
+    border-radius: 2px;
+    padding: 4px 5px;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-evenly;
+
+    max-width: 262px;
+    width: 262px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.form_envio_boton{
+    display: inline;
+}
+
+
+/*Aui los botones de la tabla*/
+.boton_desactivar{
+    color: rgb(213, 228, 236);
+    background-color: rgb(73, 90, 85);
+    border: 2px solid rgb(135, 148, 132);
+    padding: 5px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_desactivar:hover{
+    background-color: rgb(126, 146, 140);
+    border: 2px solid rgb(98, 107, 96);
+    box-shadow: 0px 0px 10px 4px rgb(168, 179, 166);
+    transition-duration: 0.4s;
+}
+
+.boton_editar{
+    color: rgb(5, 26, 37);
+    background-color: rgb(226, 255, 59);
+    border: 2px solid rgb(179, 197, 17);
+    padding: 5px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_editar:hover{
+    background-color: rgb(233, 255, 109);
+    border: 2px solid rgb(202, 219, 51);
+    box-shadow: 0px 0px 10px 4px rgb(244, 255, 88);
+    transition-duration: 0.4s;
+}
+
+.boton_borrar{
+    color: white;
+    background-color: rgb(233, 32, 76);
+    border: 2px solid rgb(197, 17, 86);
+    padding: 4px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_borrar:hover{
+    background-color: rgb(255, 59, 102);
+    border: 2px solid rgb(228, 20, 100);
+    box-shadow: 0px 0px 10px 4px rgb(255, 88, 110);
+    transition-duration: 0.4s;
+}
+
+/*Estos son los estilos de la caja de filtro*/
+.filtros{
+    width: auto;
+    border: 2px solid rgb(169, 194, 196);
+    border-radius: 8px;
+    padding: 8px;
+    margin-left: auto;
+    margin-right: auto;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.campo_filtro{
+    padding: 2px;
+    border-radius: 8px;
+    border: 1px solid rgb(169, 194, 196);
+    width: 130px;
+}
+.campo_filtro:focus{
+    background-color: rgb(221, 247, 255);
+    outline: none;
+    box-shadow: 0px 0px 15px rgb(176, 255, 255);
+}
+
+.campo_filtro::selection{
+    background-color: rgba(182, 255, 239, 0.87); 
+    color: inherit; 
+}
+
+.parrafo_filtrar{
+    margin: 0px;
+}
+
+.boton_filtrar{
+    background-color: rgb(80, 21, 128);
+    border: 2px solid rgb(173, 118, 173);
+    border-radius: 4px;
+    padding: 2px 10px;
+    color: white;
+    cursor: pointer;
+}
+.boton_filtrar:hover{
+    background-color: rgb(211, 156, 255);
+    border: 2px solid rgb(138, 64, 199);
+    color:rgb(37, 16, 77);
+    box-shadow: 0px 0px 10px 4px rgb(194, 88, 255);
+    transition-duration: 0.4s;
+}
+
+.boton_volver{
+    color: white;
+    background-color: rgb(233, 32, 76);
+    border: 2px solid rgb(197, 17, 86);
+    padding: 4px 40px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_volver:hover{
+    background-color: rgb(255, 59, 102);
+    border: 2px solid rgb(228, 20, 100);
+    box-shadow: 0px 0px 10px 4px rgb(255, 88, 110);
+    transition-duration: 0.4s;
+}
+
+
+
+
+/*===>VISTA CREAR EMPLEADO*/
+.caja_info{
+    text-align: center;
+}
+
+.form_crear{
+    background-color: rgba(241, 243, 255, 0.87);
+    border: 2px solid rgb(150, 205, 231);
+    border-radius: 10px;
+    width: 60%;
+    height: auto;
+    padding: 20px;
+
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: auto;
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.icono{
+    width: 20%;
+    height: 30%;
+}
+
+fieldset{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    border: 2px solid rgb(122, 163, 175);
+}
+
+.campo_formulario{
+    padding: 4px;
+    background-color: rgb(241, 243, 255);
+    border: 2px solid rgb(166, 203, 214);
+    border-radius: 8px;
+}
+.campo_formulario:focus{
+    border: 2px solid rgb(148, 222, 240);
+    background-color: rgb(231, 255, 253);
+    outline: none;
+    box-shadow: 0px 0px 15px rgb(176, 226, 255);
+}
+
+.campo_formulario::selection{
+    background-color: rgba(182, 255, 249, 0.87); 
+    color: inherit; 
+}
+
+
+.boton_guardar{
+    color: rgb(5, 26, 37);
+    background-color: rgb(69, 228, 64);
+    border: 2px solid green;
+    text-align: left;
+    padding: 4px 40px;
+    text-align: center;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_guardar:hover{
+    background-color: rgb(108, 248, 43);
+    transition-duration: 0.4s;
+    box-shadow: 0px 0px 10px 4px rgb(121, 255, 59);
+    border: 2px solid rgb(98, 211, 45);
+}
+
+.caja_botones_form{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.campo_select{
+    padding: 4px 40px;
+    background-color: rgb(241, 243, 255);
+    border: 2px solid rgb(166, 203, 214);
+    border-radius: 8px;
+}
+.campo_select:focus{
+    border: 2px solid rgb(148, 222, 240);
+    background-color: rgb(231, 255, 253);
+    outline: none;
+    box-shadow: 0px 0px 15px rgb(176, 226, 255);
+}
+
+.campo_select::selection{
+    background-color: rgba(182, 255, 249, 0.87); 
+    color: inherit; 
+}
+
+.texto_mensaje{
+    color: rgb(255, 105, 5);
+}
+
+
+/*===> EMPLEADOS DESACTIVADOS */
+.boton_activar{
+    color: rgb(196, 255, 228);
+    background-color: rgb(48, 212, 78);
+    border: 2px solid rgb(130, 228, 203);
+    padding: 5px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton_activar:hover{
+    background-color: rgb(43, 190, 105);
+    border: 2px solid rgb(109, 247, 150);
+    box-shadow: 0px 0px 10px 4px rgb(149, 255, 131);
+    transition-duration: 0.4s;
+}
